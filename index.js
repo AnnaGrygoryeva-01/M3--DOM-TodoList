@@ -70,5 +70,3 @@ function createTrashIcon(taskId) {
   trashIcon.onclick = deleteTask;
   return trashIcon;
 }
-
-console.log(tasks);
