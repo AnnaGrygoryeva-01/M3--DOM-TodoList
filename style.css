@@ -65,6 +65,23 @@ h1 {
   background-color: #2980b9;
 }
 
+/* Error message */
+.error-message {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: -20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.hidden {
+  display: none;
+}
+
+.todo-form input.input-error {
+  border-color: #e74c3c;
+}
+
 /* List*/
 .todo-list {
   list-style: none;
@@ -97,14 +114,22 @@ h1 {
   word-break: break-word;
 }
 
-.trashIcon {
+.deleteBtn {
+  background: none;
+  border: none;
   color: red;
   cursor: pointer;
   padding: 8px;
   border-radius: 4px;
   transition: background-color 0.2s;
+  outline-color: red;
 }
 
-.trashIcon:hover {
+.deleteBtn:hover,
+.deleteBtn:focus {
   background-color: #fadbd8;
+}
+
+.trashIcon {
+  pointer-events: none;
 }

@@ -15,23 +15,34 @@ let tasks = [];
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const listContainer = document.getElementById("todo-list");
+const errorMessage = document.getElementById("error-message");
 
 renderTasks();
+
+input.addEventListener("input", () => {
+  errorMessage.classList.add("hidden");
+  input.classList.remove("input-error");
+});
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const textValue = input.value.trim();
 
-  if (textValue !== "") {
-    const newTask = {
-      id: Date.now(),
-      text: textValue,
-    };
-
-    tasks.push(newTask);
-    input.value = "";
-    renderTasks();
+  if (textValue === "") {
+    errorMessage.classList.remove("hidden");
+    input.classList.add("input-error");
+    return;
   }
+
+  const newTask = {
+    id: Date.now(),
+    text: textValue,
+  };
+
+  tasks.push(newTask);
+  input.value = "";
+  renderTasks();
 });
 
 function renderTasks() {
@@ -45,9 +56,8 @@ function createTaskElement(task) {
   taskItemEl.classList.add("taskItem");
 
   const taskTextEl = createTaskText(task.text);
-  const trashIcon = createTrashIcon(task.id);
-
-  taskItemEl.append(taskTextEl, trashIcon);
+  const deleteBtn = createDeleteButton(task.id);
+  taskItemEl.append(taskTextEl, deleteBtn);
   return taskItemEl;
 }
 
@@ -58,15 +68,23 @@ function createTaskText(text) {
   return textEl;
 }
 
-function createTrashIcon(taskId) {
+function createDeleteButton(taskId) {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.classList.add("deleteBtn");
+  deleteBtn.type = "button";
+  deleteBtn.setAttribute("aria-label", "Delete the task");
+
   const trashIcon = document.createElement("i");
   trashIcon.classList.add("fa-solid", "fa-trash", "trashIcon");
+
+  deleteBtn.append(trashIcon);
 
   function deleteTask() {
     tasks = tasks.filter((task) => task.id !== taskId);
     renderTasks();
   }
 
-  trashIcon.onclick = deleteTask;
-  return trashIcon;
+  deleteBtn.onclick = deleteTask;
+
+  return deleteBtn;
 }
